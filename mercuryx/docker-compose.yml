@@ -1,0 +1,53 @@
+services:
+  # Source of truth for event sourcing
+  postgres:
+    image: postgres:15-alpine
+    container_name: mercuryx-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mercuryx
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d mercuryx"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # The high-performance matching engine and API
+  api:
+    build:
+      context: .
+      dockerfile: ./crates/api/Dockerfile
+    container_name: mercuryx-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://user:password@postgres:5432/mercuryx
+      RUST_LOG: info
+    ports:
+      - "3000:3000"
+
+  # Market simulator (Bot liquidity)
+  simulator:
+    build:
+      context: .
+      dockerfile: ./crates/simulator/Dockerfile
+    container_name: mercuryx-sim
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:3000
+      BOT_COUNT: 100
+      ORDERS_PER_SEC: 500
+
+  # Real-time Dashboard
+  frontend:
+    build: ./frontend
+    container_name: mercuryx-ui
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3000

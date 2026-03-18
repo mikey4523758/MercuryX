@@ -1,0 +1,19 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+matching_engine = { path = "../matching_engine" }
+persistence = { path = "../persistence" }
+axum = { version = "0.7", features = ["ws"] }
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+tower-http = { version = "0.5", features = ["cors"] }
+futures-util = "0.3"
+tracing = "0.1"
+dotenv = "0.15"
+config = "0.13"
+tracing-subscriber = { version = "0.3.23", features = ["fmt"] }

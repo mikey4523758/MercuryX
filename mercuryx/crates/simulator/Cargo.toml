@@ -1,0 +1,15 @@
+[package]
+name = "simulator"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+matching_engine = { path = "../matching_engine" }
+tokio = { version = "1.0", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+rand = "0.8"
+uuid = { version = "1.0", features = ["v4"] }
+chrono = "0.4"
+env_logger = "0.10"
+log = "0.4"

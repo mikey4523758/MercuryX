@@ -1,0 +1,26 @@
+[workspace]
+# Define all the sub-projects within the MercuryX ecosystem
+members = [
+    "crates/matching_engine",
+    "crates/api",
+    "crates/persistence",
+    "crates/simulator",
+    "crates/benchmarks",
+]
+
+# Use the latest workspace-wide resolver for better dependency handling
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Senior Systems Engineer <mercuryx@exchange.io>"]
+edition = "2021"
+license = "MIT"
+
+# High-performance profile for production builds
+[profile.release]
+opt-level = 3          # Maximize speed
+lto = "fat"            # Link-Time Optimization for cross-crate speed
+codegen-units = 1      # Reduces parallel compilation to allow better optimization
+panic = "abort"        # Smaller binaries and slightly faster (at the cost of stack traces)
+strip = true           # Remove debug symbols to shrink binary
